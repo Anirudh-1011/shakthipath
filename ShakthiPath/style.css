@@ -1,0 +1,211 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body Gradient Background with Smooth Animation */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #add8e6, #87cefa, #9370db, #00008b);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+}
+
+/* Smooth gradient keyframes */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Container */
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    width: 350px;
+    text-align: center;
+    color: #fff;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Header */
+.container h2 {
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #e0bbff; /* purple hint */
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Input Fields */
+input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    transition: 0.3s;
+}
+
+input:focus {
+    background: rgba(255,255,255,0.3);
+    box-shadow: 0 0 8px #e0bbff;
+}
+
+/* Dropdown Styling */
+select {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+    background: rgba(0, 0, 50, 0.4); /* semi-transparent dark blue */
+    color: #fff; /* white text */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    transition: 0.3s;
+}
+
+select:focus {
+    background: rgba(0, 0, 50, 0.6);
+    box-shadow: 0 0 8px #e0bbff;
+}
+
+/* Buttons Container */
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* Buttons Styling */
+button, .buttons a {
+    flex: 1;
+    margin: 0 5px;
+    padding: 12px 0;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #fff;
+    transition: 0.4s;
+    text-align: center;
+}
+
+/* Login Button */
+.login-btn {
+    background: linear-gradient(135deg, #87cefa, #1e3c72); /* lightblue → dark blue */
+}
+
+.login-btn:hover {
+    background: linear-gradient(135deg, #1e3c72, #87cefa);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* Register Button */
+.register-btn {
+    background: linear-gradient(135deg, #9370db, #4b0082); /* purple hints */
+}
+
+.register-btn:hover {
+    background: linear-gradient(135deg, #4b0082, #9370db);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(-20px);}
+    100% { opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive */
+@media(max-width: 400px) {
+    .container {
+        width: 90%;
+        padding: 30px 20px;
+    }
+    .buttons {
+        flex-direction: column;
+    }
+    button, .buttons a {
+        margin: 5px 0;
+    }
+}
+/* Site Title Styling */
+.site-title {
+    font-size: 48px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+    background: linear-gradient(270deg, #ff0000, #000000, #ff69b4, #ff0000);
+    background-size: 600% 600%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientText 10s ease infinite;
+}
+
+/* Gradient text animation */
+@keyframes gradientText {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+/* Compact container */
+.container.compact {
+    padding: 25px 30px;
+    width: 300px;
+    border-radius: 15px;
+}
+
+/* Smaller site title */
+.container.compact .site-title {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+/* Smaller form header */
+.container.compact h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* Reduced input padding */
+.container.compact input,
+.container.compact select {
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+/* Buttons smaller */
+.container.compact button,
+.container.compact .buttons a {
+    padding: 10px 0;
+    font-size: 14px;
+}
+

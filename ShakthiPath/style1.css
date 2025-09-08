@@ -1,0 +1,210 @@
+/* Reset and global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #67b6f1, #6a11cb, #2575fc);
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* Header/Navbar styling */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  z-index: 1000;
+}
+
+header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffcaf0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #ffd6ff;
+}
+
+/* Hero section and text animation */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden; /* This is key for the background images */
+}
+
+/* Hero Background Slideshow */
+.hero-background-slideshow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.hero-background-slideshow img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: imageSlideshow 40s infinite;
+}
+
+/* Stagger the animation of each image for the slideshow effect */
+.hero-background-slideshow img:nth-child(1) { animation-delay: 0s; }
+.hero-background-slideshow img:nth-child(2) { animation-delay: 13.33s; }
+.hero-background-slideshow img:nth-child(3) { animation-delay: 26.66s; }
+
+/* Defines the keyframes for the image animation (fade in and out with a scale effect) */
+@keyframes imageSlideshow {
+  0%, 100% { opacity: 0; transform: scale(1.1); }
+  7.5% { opacity: 1; transform: scale(1); }
+  25.8% { opacity: 1; transform: scale(1); }
+  33.33% { opacity: 0; transform: scale(1.1); }
+}
+
+/* Hero text styling and animation */
+.hero-text {
+  position: relative;
+  height: 120px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  padding: 20px 0;
+  border-radius: 10px;
+}
+
+.tagline {
+  position: absolute;
+  opacity: 0;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.7);
+  animation: floatText 40s infinite;
+}
+
+.tagline:nth-child(1) { animation-delay: 0s; }
+.tagline:nth-child(2) { animation-delay: 5s; }
+.tagline:nth-child(3) { animation-delay: 10s; }
+.tagline:nth-child(4) { animation-delay: 15s; }
+.tagline:nth-child(5) { animation-delay: 20s; }
+.tagline:nth-child(6) { animation-delay: 25s; }
+.tagline:nth-child(7) { animation-delay: 30s; }
+.tagline:nth-child(8) { animation-delay: 35s; }
+
+/* Defines the keyframes for the tagline animation (fade in and out) */
+@keyframes floatText {
+  0%, 100% { opacity: 0; transform: translateY(40px); }
+  3.75% { opacity: 1; transform: translateY(0); }
+  8.75% { opacity: 1; transform: translateY(0); }
+  12.5% { opacity: 0; transform: translateY(-40px); }
+}
+
+/* Standard section and content box styling */
+.section {
+  padding: 100px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.content-box {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 40px;
+  max-width: 800px;
+  width: 90%;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.content-box h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #ffcaf0;
+}
+
+/* FAQ dropdown styling */
+.faq-content-box {
+  max-width: 500px; /* Reduced width for FAQ box only */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 40px;
+  width: 90%;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.faq {
+  margin: 5px 0; /* Reduced margin for smaller gaps */
+  text-align: left;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  text-align: left;
+}
+
+.faq-question:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.5s ease;
+  padding-left: 10px;
+}
+
+.faq.open .faq-answer {
+  max-height: 200px;
+  opacity: 1;
+  margin-top: 5px;
+}
